@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1020" />
+  <meta name="description" content="Auction Arena — host and join live multiplayer cricket player auctions." />
+  <title>Auction Arena — Cricket Player Auction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Auction Arena home" id="brand-home">
+      <span class="brand-mark">AA<span>•</span></span>
+      <span class="brand-copy"><strong>AUCTION</strong><small>ARENA</small></span>
+    </a>
+    <div class="topbar-right">
+      <div class="connection-pill" id="connection-pill"><span class="status-dot"></span><span id="connection-label">Not connected</span></div>
+      <button class="icon-button hidden" id="leave-room-btn" title="Leave room" aria-label="Leave room">↗</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="home-screen" class="home-screen">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE LIVE CRICKET AUCTION EXPERIENCE</div>
+        <h1>Build your dream XI.<br /><span>Win the auction.</span></h1>
+        <p class="hero-description">Bring your friends into one room, pick your franchise, and battle for the best cricketing talent. Every bid changes the game.</p>
+        <div class="hero-stats">
+          <div><strong>LIVE</strong><span>Real-time bidding</span></div>
+          <div><strong>₹120 Cr</strong><span>Starting purse</span></div>
+          <div><strong>10</strong><span>Teams per room</span></div>
+        </div>
+      </div>
+
+      <section class="entry-card">
+        <div class="entry-tabs" role="tablist" aria-label="Auction room options">
+          <button class="entry-tab active" data-tab="create" role="tab" aria-selected="true">Create room</button>
+          <button class="entry-tab" data-tab="join" role="tab" aria-selected="false">Join room</button>
+        </div>
+        <div id="create-panel" class="entry-panel">
+          <div class="panel-heading"><span class="panel-icon">✦</span><div><h2>Start an auction</h2><p>Set up a room and invite your competitors.</p></div></div>
+          <form id="create-form" class="form-stack">
+            <label>Room name<input name="roomName" maxlength="32" placeholder="Weekend Premier League" required /></label>
+            <div class="form-row">
+              <label>Your name<input name="displayName" maxlength="20" placeholder="Auction host" required /></label>
+              <label>Team name<input name="teamName" maxlength="24" placeholder="Royal Strikers" required /></label>
+            </div>
+            <button class="primary-button" type="submit">Create auction room <span>↗</span></button>
+          </form>
+        </div>
+        <div id="join-panel" class="entry-panel hidden">
+          <div class="panel-heading"><span class="panel-icon">⌁</span><div><h2>Join a room</h2><p>Enter the invite code shared by the host.</p></div></div>
+          <form id="join-form" class="form-stack">
+            <label>Room code<input name="roomCode" class="code-input" maxlength="6" placeholder="A7K9Q2" autocapitalize="characters" required /></label>
+            <label>Your name<input name="displayName" maxlength="20" placeholder="Your display name" required /></label>
+            <label>Team name<input name="teamName" maxlength="24" placeholder="Your franchise name" required /></label>
+            <button class="primary-button" type="submit">Join auction room <span>↗</span></button>
+          </form>
+        </div>
+        <div class="entry-foot"><span class="lock-icon">▣</span> Each room is private to people with its invite code.</div>
+      </section>
+
+      <div class="feature-strip">
+        <div class="feature"><span class="feature-icon orange">◉</span><div><strong>Live bidding</strong><small>Instant updates for everyone</small></div></div>
+        <div class="feature"><span class="feature-icon purple">◈</span><div><strong>Smart purse</strong><small>Budgets update automatically</small></div></div>
+        <div class="feature"><span class="feature-icon green">▤</span><div><strong>Squad builder</strong><small>Track every player you win</small></div></div>
+      </div>
+      <p class="setup-hint" id="setup-hint">Connect your Supabase project to enable online multiplayer. See <strong>README.md</strong> in the project folder.</p>
+    </section>
+
+    <section id="room-screen" class="room-screen hidden">
+      <div class="room-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> AUCTION CONTROL ROOM</div><h1 id="room-title">Weekend Premier League</h1><p class="room-subtitle"><span id="room-code-label">ROOM · ------</span><span class="separator">/</span><span id="room-phase-label">LOBBY</span><span class="separator">/</span><span id="member-label">1 manager</span></p></div>
+        <div class="room-actions"><button class="secondary-button" id="copy-code-btn">▣ <span>Copy invite code</span></button><span class="host-chip hidden" id="host-chip">★ HOST</span></div>
+      </div>
+
+      <div class="auction-layout">
+        <section class="main-column">
+          <div class="auction-stage card-surface">
+            <div class="stage-topline"><span class="live-label" id="auction-state-label"><i></i> WAITING ROOM</span><span class="lot-counter" id="lot-counter">LOT 00</span></div>
+            <div id="waiting-state" class="waiting-state">
+              <div class="waiting-graphic"><span>🏏</span><i></i></div>
+              <h2>Build the room. <em>Own the game.</em></h2>
+              <p>Share the invite code with your friends. Once everyone has joined, the host can start the auction.</p>
+              <div class="waiting-code"><span>ROOM INVITE CODE</span><strong id="waiting-code">------</strong><button id="copy-code-inline" aria-label="Copy room code">▣</button></div>
+              <div class="waiting-members" id="waiting-members"></div>
+              <button class="primary-button start-button hidden" id="start-auction-btn">Start live auction <span>→</span></button>
+              <p class="host-note" id="host-note">Waiting for the host to start the auction…</p>
+            </div>
+
+            <div id="active-state" class="active-state hidden">
+              <div class="player-profile">
+                <div class="player-avatar" id="player-avatar"><span>VK</span><b>✦</b></div>
+                <div class="player-info"><div class="player-tags"><span id="player-role" class="role-tag">BATTER</span><span id="player-country" class="country-tag">INDIA</span></div><h2 id="player-name">Virat Kohli</h2><p id="player-meta">Right-hand batter</p><div class="base-price">BASE PRICE <strong id="player-base-price">₹2.00 Cr</strong></div></div>
+              </div>
+              <div class="bid-console">
+                <div class="bid-value-wrap"><span class="muted-label">CURRENT BID</span><div class="bid-value" id="current-bid">₹2.00 <small>Cr</small></div><div class="current-leader" id="current-leader">Waiting for the opening bid</div></div>
+                <div class="timer-wrap"><span class="muted-label">BIDDING CLOSES IN</span><div class="timer" id="timer">00:20</div><div class="timer-track"><span id="timer-bar"></span></div></div>
+                <button class="bid-button" id="place-bid-btn"><span class="bid-button-label">PLACE BID</span><strong id="next-bid-value">₹2.00 Cr</strong><small>Click to raise your paddle</small></button>
+              </div>
+              <div class="stage-footer"><span id="bid-increment-label">BID INCREMENT · ₹0.05 Cr</span><span id="your-team-label">YOUR TEAM · —</span></div>
+            </div>
+
+            <div id="finished-state" class="finished-state hidden"><div class="finished-icon">🏆</div><h2 id="finished-title">Player sold!</h2><p id="finished-description">The winning team has secured this player.</p><div class="finished-price" id="finished-price">₹0.00 Cr</div><div class="finished-team" id="finished-team"></div><button class="primary-button next-player-btn hidden" id="next-player-btn">Bring in next player <span>→</span></button><p class="host-note" id="next-player-note">Waiting for the host to nominate the next player.</p></div>
+          </div>
+
+          <div class="below-stage-grid">
+            <section class="card-surface roster-panel"><div class="section-heading"><div><span class="section-kicker">YOUR FRANCHISE</span><h3>Squad overview</h3></div><span class="small-count" id="your-squad-count">0 PLAYERS</span></div><div id="your-squad-list" class="squad-list empty-list">Your players will appear here when you win a bid.</div></section>
+            <section class="card-surface activity-panel"><div class="section-heading"><div><span class="section-kicker">LIVE FEED</span><h3>Auction activity</h3></div><span class="live-mini"><i></i> LIVE</span></div><div id="activity-list" class="activity-list"><div class="empty-list">Bids and player results will appear here.</div></div></section>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="card-surface purse-panel"><div class="section-heading"><div><span class="section-kicker">FRANCHISE TABLE</span><h3>Team purses</h3></div><span class="small-count" id="team-count">01 / 10</span></div><div id="team-list" class="team-list"></div></section>
+          <section class="card-surface rules-panel"><div class="section-heading"><div><span class="section-kicker">AUCTION RULES</span><h3>Game settings</h3></div><span class="rules-icon">⚙</span></div><div class="rule-row"><span>Starting purse</span><strong>₹120.00 Cr</strong></div><div class="rule-row"><span>Base squad limit</span><strong>25 players</strong></div><div class="rule-row"><span>Bid increment</span><strong>₹0.05 Cr</strong></div><div class="rule-row"><span>Bid timer</span><strong>20 seconds</strong></div><p class="rules-footnote">A new bid resets the timer. The highest valid bid wins when bidding closes.</p></section>
+          <section class="card-surface pool-panel"><div class="section-heading"><div><span class="section-kicker">PLAYER POOL</span><h3>Available players</h3></div><span class="small-count" id="pool-count">— LEFT</span></div><div id="pool-list" class="pool-list"><div class="empty-list">Player pool will load here.</div></div></section>
+        </aside>
+      </div>
+      <footer class="room-footer"><span>AUCTION ARENA <b>•</b> BUILT FOR THE LOVE OF CRICKET</span><span>Use the invite code to bring your friends in.</span></footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
